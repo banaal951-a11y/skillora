@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import type { FormEvent, ReactNode } from "react";
 import {
   ArrowDownRight, ArrowRight, BarChart3, Bookmark, BookOpen, Check,
   CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Clock3, Compass,
@@ -132,7 +133,7 @@ function App() {
   );
 }
 
-function NavItem({ to, icon, label, end = false }: { to: string; icon: React.ReactNode; label: string; end?: boolean }) {
+function NavItem({ to, icon, label, end = false }: { to: string; icon: ReactNode; label: string; end?: boolean }) {
   return <NavLink to={to} end={end} className={({ isActive }) => `side-link ${isActive ? "active" : ""}`}>{icon}<span>{label}</span></NavLink>;
 }
 
@@ -189,7 +190,7 @@ function Dashboard({ t }: { t: typeof copy.id }) {
   );
 }
 
-function StatCard({ icon, label, value, note, tone }: { icon: React.ReactNode; label: string; value: string; note: string; tone: string }) {
+function StatCard({ icon, label, value, note, tone }: { icon: ReactNode; label: string; value: string; note: string; tone: string }) {
   return <div className="stat-card"><div className={`stat-icon ${tone}`}>{icon}</div><span className="stat-label">{label}</span><strong className="stat-value">{value}</strong><small>{note}</small></div>;
 }
 
@@ -246,7 +247,7 @@ function AuthPage({ mode, t }: { mode: "login" | "register"; t: typeof copy.id }
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
   const isRegister = mode === "register";
-  const submit = (event: React.FormEvent<HTMLFormElement>) => { event.preventDefault(); navigate("/"); };
+  const submit = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); navigate("/"); };
   return <div className="auth-wrap"><div className="auth-card"><Link to="/" className="brand auth-brand"><span className="brand-mark"><GraduationCap size={22} /></span><span>skillora<span className="brand-dot">.</span></span></Link><div className="eyebrow"><span className="eyebrow-dot" /> YOUR NEXT CHAPTER</div><h1>{isRegister ? "Create your account." : "Welcome back."}</h1><p>{isRegister ? "Start building the skills for your next big thing." : "Your next lesson is just one step away."}</p><form onSubmit={submit} className="auth-form">{isRegister && <label>Full name<input required placeholder="Your name" /></label>}<label>Email address<input required type="email" placeholder="you@example.com" /></label><label>Password<div className="password-field"><input required type={showPassword ? "text" : "password"} minLength={6} placeholder="At least 6 characters" /><button type="button" onClick={() => setShowPassword(!showPassword)}>{showPassword ? "Hide" : "Show"}</button></div></label>{!isRegister && <div className="auth-forgot"><label className="remember"><input type="checkbox" /> Remember me</label><a href="mailto:hello@skillora.id">Forgot password?</a></div>}<button className="button button-primary button-full" type="submit">{isRegister ? "Create account" : "Sign in"}<ArrowRight size={16} /></button></form><div className="auth-switch">{isRegister ? "Already have an account?" : "New to Skillora?"} <Link to={isRegister ? "/login" : "/register"}>{isRegister ? "Sign in" : "Create account"}</Link></div><div className="demo-note"><ShieldCheck size={15} /> Demo interface — authentication will connect to the backend later.</div></div></div>;
 }
 
