@@ -80,7 +80,7 @@ export const courses: Course[] = [
     level: "Pemula",
     price: "Rp199.000",
     color: "peach",
-    image: "https://images.unsplash.com/photo-1460925895917-afㅠ?auto=format&fit=crop&w=900&q=85",
+    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85",
     description: "Rancang strategi pemasaran digital yang terukur melalui audience research, content planning, campaign, dan performance analytics.",
   }
 ];
